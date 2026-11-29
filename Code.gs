@@ -138,8 +138,8 @@ function procesarRespuesta(e) {
       .concat(talleres.map(function(a) { return { tipo: 'Taller', nombre: a }; }));
 
     if (actividades.length === 0) {
-      registrar_(correo, nombre, '—', '—', 'Sin actividades seleccionadas', responseId,
-        'SIN EMISIÓN', '', 'No seleccionó ponencias ni talleres.');
+      registrar_(correo, nombre, '—', 'Sin actividades seleccionadas', 'SIN EMISIÓN',
+        '', responseId, 'No seleccionó ponencias ni talleres.');
       props.setProperty(key, new Date().toISOString());
       return;
     }
