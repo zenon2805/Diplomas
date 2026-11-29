@@ -1,55 +1,58 @@
 # Configuración e instalación
 
-## 1. Preparar la plantilla original
+## 1. Actividades oficiales
 
-1. Suba el diploma original a Google Drive y conviértalo en un documento de Google Docs.
-2. Mantenga el diseño, logotipos, colores, firmas y distribución originales.
-3. En los lugares correspondientes inserte estos marcadores, respetando mayúsculas y llaves:
-   - `{{NOMBRE}}`
-   - `{{ACTIVIDAD}}`
-   - `{{TIPO}}`
-   - `{{FECHA}}`
-   - `{{EVENTO}}`
-4. Copie el ID del documento desde su URL: `https://docs.google.com/document/d/ID_DEL_DOCUMENTO/edit`.
+El formulario incluye cuatro opciones de ponencias y cuatro de talleres, ya incorporadas en `Code.gs`. Cada pregunta permite seleccionar varias actividades.
 
-Si el diploma solo existe como PDF o imagen, primero se necesita una versión editable para sustituir los campos conservando fielmente su diseño.
+### Ponencias
+1. Legislación Educativa, Proyección Social y Desafíos Actuales de la Comunidad Educativa en El Salvador.
+2. Ética e Inteligencia Artificial para la Calidad Educativa.
+3. Evaluación Institucional y Calidad Educativa con Enfoque Ético.
+4. Liderazgo e Innovación en la Administración Escolar.
 
-## 2. Configurar el código
+### Talleres
+1. LEGISLACION RELATIVA AL EJERCICIO DE LA DOCENCIA EN EL ORDENAMIENTO JURIDICO SALVADOREÑO.
+2. Liderazgo y gestión en la era digital.
+3. IA generativa en el diseño de instrumentos de evaluación.
+4. Retos actuales de la legislación educativa en El Salvador.
 
-1. Abra [script.google.com](https://script.google.com/) con la cuenta que enviará los diplomas.
-2. Cree un proyecto nuevo.
-3. Copie el contenido de [Code.gs](Code.gs) y péguelo en el editor.
-4. En el objeto `CONFIG`, reemplace:
-   - `PLANTILLA_DOC_ID` por el ID del documento original.
-   - `FECHA_EVENTO` por la fecha que debe imprimirse.
-   - `ACTIVIDADES.PONENCIAS` por los títulos exactos de las ponencias.
-   - `ACTIVIDADES.TALLERES` por los títulos exactos de los talleres.
-5. Guarde el proyecto.
+## 2. Preparar la plantilla del diploma
 
-## 3. Crear el sistema
+El script actual utiliza una plantilla editable de Google Docs. Debe contener los marcadores:
+- `{{NOMBRE}}`
+- `{{ACTIVIDAD}}`
+- `{{TIPO}}`
+- `{{FECHA}}`
+- `{{EVENTO}}`
 
-1. Seleccione la función `configurarSistema`.
-2. Pulse **Ejecutar** y autorice los permisos solicitados de Forms, Sheets, Drive y correo.
-3. En el registro de ejecución consulte los enlaces del formulario, hoja de respuestas y carpeta de salida.
-4. Abra el formulario y revise las opciones antes de compartirlo.
+Suba o convierta la plantilla a Google Docs, conserve el diseño y sustituya los campos variables por esos marcadores. Copie el ID desde la URL del documento.
 
-## 4. Prueba controlada
+**Nota sobre el diploma original:** el archivo gráfico JPEG compartido en el repositorio no es por sí solo una plantilla editable de Google Docs. Para conservar exactamente ese diseño y sobreimprimir los datos, hace falta preparar una plantilla editable equivalente (o adaptar el código para trabajar con Google Slides y la imagen de fondo). No se debe asumir que el JPEG ya está integrado en el flujo actual.
 
-1. Envíe una respuesta de prueba con un correo propio.
-2. Seleccione una ponencia y dos talleres.
-3. Compruebe que se generan tres PDF, que los nombres y títulos aparecen correctamente y que llegan los tres adjuntos.
-4. Revise la hoja **Control de diplomas**.
+## 3. Instalar Apps Script
+
+1. Abra [Google Apps Script](https://script.google.com/) con la cuenta autorizada para enviar los diplomas.
+2. Cree un proyecto y copie el contenido de `Code.gs`.
+3. En el objeto `CONFIG`, reemplace `PLANTILLA_DOC_ID` por el ID de la plantilla.
+4. Guarde el proyecto.
+5. Seleccione `configurarSistema`, pulse **Ejecutar** y autorice Forms, Sheets, Drive y Gmail.
+6. Consulte el registro de ejecución: aparecerán los enlaces del formulario, hoja de respuestas y carpeta de salida.
+
+## 4. Prueba obligatoria
+
+1. Envíe una respuesta de prueba usando un correo que pueda revisar.
+2. Seleccione, por ejemplo, una ponencia y dos talleres.
+3. Compruebe que se crean tres PDF, que cada uno identifica la actividad correcta y que los tres llegan como adjuntos.
+4. Revise la hoja **Control de diplomas** y la sección de ejecuciones de Apps Script.
 5. Solo después de verificar la prueba, comparta el formulario con participantes.
 
-## 5. Reglas importantes
+## 5. Consideraciones
 
-- Cada envío se procesa una sola vez mediante el ID único de respuesta.
-- Se emite un diploma separado por actividad elegida.
-- El correo se envía desde la cuenta que creó y autorizó el activador.
-- La emisión inmediata se basa en la declaración del participante; no equivale a una verificación independiente de asistencia.
-- No publique la hoja de respuestas ni la carpeta de diplomas con acceso público.
-- Evite compartir públicamente información personal de los participantes.
+- Cada envío se procesa mediante el ID único de respuesta para evitar procesar dos veces respuestas ya marcadas como completadas.
+- Se genera un diploma por actividad seleccionada.
+- El correo sale desde la cuenta que instaló y autorizó el activador.
+- La selección del formulario es una declaración del participante, no una verificación independiente de asistencia.
+- No comparta públicamente la hoja de respuestas ni la carpeta de diplomas.
+- Revise Apps Script > Ejecuciones ante cualquier error y compruebe archivos/correos antes de reintentar para evitar duplicados.
 
-## 6. Reintentos y errores
-
-Revise **Apps Script > Ejecuciones**. Si una ejecución falla, corrija el dato o permiso y gestione el reenvío de forma controlada. Compruebe primero si ya se generaron archivos o se envió el correo para evitar duplicados.
+**Estado:** los títulos oficiales ya están incorporados en el código fuente. La creación del formulario y el envío de correos aún deben ejecutarse y probarse desde una cuenta Google autorizada.
